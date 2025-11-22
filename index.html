@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EaaS - Energy-as-a-Service Digital Platform | INSTINCT 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "secondary": "#2ECC71",
+                        "accent": "#FDB813",
+                        "background-light": "#f6f8f7",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hero-gradient { background: linear-gradient(135deg, #10b77f 0%, #2ECC71 100%); }
+        .scroll-smooth { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="font-display bg-background-light scroll-smooth">
+    <!-- iOS Style Notification Banner -->
+    <div class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-3 shadow-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-2xl">info</span>
+                <p class="text-sm font-medium">
+                    <strong>Presentation Mode:</strong> This is a representation of the EAAS frontend model. Do not use it as a fully working model.
+                </p>
+            </div>
+            <button onclick="this.parentElement.parentElement.style.display='none'" class="text-white hover:text-gray-200 transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-14 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="size-8 text-primary">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">EnergyFlow</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#mission" class="text-sm font-medium text-gray-700 hover:text-primary transition-colors">Mission</a>
+                    <a href="#features" class="text-sm font-medium text-gray-700 hover:text-primary transition-colors">Features</a>
+                    <a href="#stakeholders" class="text-sm font-medium text-gray-700 hover:text-primary transition-colors">Stakeholders</a>
+                    <a href="#technology" class="text-sm font-medium text-gray-700 hover:text-primary transition-colors">Technology</a>
+                    <a href="#platform" class="text-sm font-medium text-gray-700 hover:text-primary transition-colors">Platform</a>
+                </div>
+                <a href="stitch_dashboard_home_screen/dashboard_(home_screen).html" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                    Launch Platform
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                <p class="text-sm font-semibold">INSTINCT 4.0 Hackathon | Team Technogenesis</p>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black mb-6 leading-tight">Energy-as-a-Service<br/>Digital Platform</h1>
+            <p class="text-xl md:text-2xl mb-8 text-white/90 max-w-3xl mx-auto">Subscribe to clean energy without owning infrastructure. Monitor, manage, and save with our comprehensive EaaS solution.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="stitch_dashboard_home_screen/dashboard_(home_screen).html" class="bg-white text-primary px-8 py-4 rounded-lg font-bold text-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                    Explore Dashboard
+                </a>
+                <a href="#mission" class="bg-white/10 backdrop-blur-sm border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Summary -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">Executive Summary</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    The <strong>Energy-as-a-Service Platform</strong> offers a digital solution for end users (homes, societies, small businesses) to subscribe to energy services like solar power, cooling, or battery backup without needing to own or maintain the physical infrastructure.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    This platform provides a web and mobile application for subscription, billing, and real-time monitoring, an IoT integration layer for live energy tracking, and a backend system for billing, analytics, and service management. The goal is to <strong>eliminate upfront costs</strong> for customers and promote clean, sustainable energy adoption.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Objective -->
+    <section id="mission" class="py-16 px-4 bg-gradient-to-br from-primary/5 to-secondary/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-4xl text-red-500">crisis_alert</span>
+                        <h3 class="text-3xl font-bold text-gray-900">Problem Statement</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        The challenge is to design and build a digital platform that enables end consumers to easily subscribe, track, and manage energy services (solar, storage, backup, etc.) without owning or maintaining infrastructure, while ensuring transparency, convenience, and integration with IoT/smart meter data.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-4xl text-primary">flag</span>
+                        <h3 class="text-3xl font-bold text-gray-900">Our Objective</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">To develop a scalable, user-friendly digital platform that:</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                            <span class="text-gray-700">Allows customers to choose and subscribe to tailored energy service plans</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                            <span class="text-gray-700">Provides real-time monitoring of energy usage, savings, and carbon impact</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                            <span class="text-gray-700">Ensures transparent monthly billing and payments</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                            <span class="text-gray-700">Offers reliable support and fault management</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                            <span class="text-gray-700">Designed for scalability with DISCOM workflow integration</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">Core Modules & Features</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive features designed for seamless energy service management</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-primary mb-4 block">person</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">User Management</h4>
+                    <p class="text-gray-600 text-sm">Signup, Login, KYC, Profile management</p>
+                </div>
+                <div class="bg-gradient-to-br from-secondary/10 to-secondary/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-secondary mb-4 block">subscriptions</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Subscription Module</h4>
+                    <p class="text-gray-600 text-sm">Browse plans, subscribe/unsubscribe, renewal</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500/10 to-blue-500/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-blue-500 mb-4 block">sensors</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">IoT Integration</h4>
+                    <p class="text-gray-600 text-sm">Live data from smart meters (simulated for PoC)</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500/10 to-purple-500/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-purple-500 mb-4 block">dashboard</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Real-time Dashboard</h4>
+                    <p class="text-gray-600 text-sm">Energy usage, savings, carbon footprint</p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/10 to-orange-500/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-orange-500 mb-4 block">receipt_long</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Billing System</h4>
+                    <p class="text-gray-600 text-sm">Usage-based billing, invoice generation</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/10 to-green-500/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-green-500 mb-4 block">payment</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Payment Gateway</h4>
+                    <p class="text-gray-600 text-sm">UPI, Cards, Wallets, Auto-pay setup</p>
+                </div>
+                <div class="bg-gradient-to-br from-red-500/10 to-red-500/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-red-500 mb-4 block">notifications</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Alerts & Support</h4>
+                    <p class="text-gray-600 text-sm">Outage alerts, ticket system, chatbot</p>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-500/10 to-indigo-500/5 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-indigo-500 mb-4 block">admin_panel_settings</span>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Admin Portal</h4>
+                    <p class="text-gray-600 text-sm">Manage customers, plans, devices, reports</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stakeholders -->
+    <section id="stakeholders" class="py-16 px-4 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">Key Stakeholders</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our platform serves multiple stakeholders in the energy ecosystem</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all">
+                    <div class="bg-primary/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl text-primary">home</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">End Consumers</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">•</span>
+                            <span>Residential homes</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">•</span>
+                            <span>Housing societies</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">•</span>
+                            <span>Small businesses</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">•</span>
+                            <span>Commercial establishments</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all">
+                    <div class="bg-secondary/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl text-secondary">business</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Service Providers</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-secondary mt-1">•</span>
+                            <span>DISCOMs (Distribution Companies)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-secondary mt-1">•</span>
+                            <span>RESCOs (Renewable Energy Service Companies)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-secondary mt-1">•</span>
+                            <span>Energy service providers</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-secondary mt-1">•</span>
+                            <span>Third-party EaaS providers</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all">
+                    <div class="bg-accent/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl text-accent">public</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Ecosystem Partners</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-accent mt-1">•</span>
+                            <span>IoT device manufacturers</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-accent mt-1">•</span>
+                            <span>Payment gateway providers</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-accent mt-1">•</span>
+                            <span>Cloud infrastructure providers</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-accent mt-1">•</span>
+                            <span>Government & regulatory bodies</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section id="technology" class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">Technology Stack</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Built with modern, scalable technologies</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">web</span>
+                        Frontend Web
+                    </h4>
+                    <p class="text-gray-600 text-sm">React.js / Next.js</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">phone_android</span>
+                        Frontend Mobile
+                    </h4>
+                    <p class="text-gray-600 text-sm">React Native / Flutter</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">dns</span>
+                        Backend API
+                    </h4>
+                    <p class="text-gray-600 text-sm">Node.js with Express</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">storage</span>
+                        Database
+                    </h4>
+                    <p class="text-gray-600 text-sm">MongoDB, PostgreSQL, Redis</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">router</span>
+                        IoT Layer
+                    </h4>
+                    <p class="text-gray-600 text-sm">MQTT, WebSocket, AWS IoT Core</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">lock</span>
+                        Authentication
+                    </h4>
+                    <p class="text-gray-600 text-sm">JWT / OAuth 2.0</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">credit_card</span>
+                        Payments
+                    </h4>
+                    <p class="text-gray-600 text-sm">Razorpay / Stripe / Paytm API</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">cloud</span>
+                        Cloud Hosting
+                    </h4>
+                    <p class="text-gray-600 text-sm">AWS / Azure / GCP / Render</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-6 hover:border-primary transition-all">
+                    <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">bar_chart</span>
+                        Visualization
+                    </h4>
+                    <p class="text-gray-600 text-sm">Chart.js / D3.js / Grafana</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Architecture -->
+    <section class="py-16 px-4 bg-gradient-to-br from-primary/5 to-secondary/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">System Architecture</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-4"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-lg">
+                        <span class="material-symbols-outlined text-3xl text-blue-600">devices</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">User Layer</h4>
+                            <p class="text-sm text-gray-600">Web App / Mobile App (React)</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <span class="material-symbols-outlined text-2xl text-gray-400">arrow_downward</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-green-50 rounded-lg">
+                        <span class="material-symbols-outlined text-3xl text-green-600">api</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Application Layer</h4>
+                            <p class="text-sm text-gray-600">Node.js / Express backend (Authentication, Billing, API)</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <span class="material-symbols-outlined text-2xl text-gray-400">arrow_downward</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-purple-50 rounded-lg">
+                        <span class="material-symbols-outlined text-3xl text-purple-600">sensors</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">IoT / Data Layer</h4>
+                            <p class="text-sm text-gray-600">MQTT / WebSocket / API (Smart meters, sensors)</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <span class="material-symbols-outlined text-2xl text-gray-400">arrow_downward</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-lg">
+                        <span class="material-symbols-outlined text-3xl text-orange-600">database</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Database Layer</h4>
+                            <p class="text-sm text-gray-600">MongoDB / PostgreSQL (Redis for caching)</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <span class="material-symbols-outlined text-2xl text-gray-400">arrow_downward</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-red-50 rounded-lg">
+                        <span class="material-symbols-outlined text-3xl text-red-600">integration_instructions</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Integration / External APIs</h4>
+                            <p class="text-sm text-gray-600">Payment Gateway, DISCOM Mock</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Access -->
+    <section id="platform" class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">Explore the Platform</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Access different modules of our comprehensive EaaS solution</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="stitch_dashboard_home_screen/dashboard_(home_screen).html" class="group bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
+                    <span class="material-symbols-outlined text-primary text-5xl mb-4 block group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">home</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Dashboard</h3>
+                    <p class="text-gray-600 text-sm mb-4">Real-time energy monitoring and system overview</p>
+                    <span class="text-primary font-semibold text-sm flex items-center gap-2">
+                        Launch <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </span>
+                </a>
+                
+                <a href="stitch_dashboard_home_screen/energy_analytics.html" class="group bg-gradient-to-br from-secondary/10 to-secondary/5 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
+                    <span class="material-symbols-outlined text-secondary text-5xl mb-4 block group-hover:scale-110 transition-transform">bar_chart</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Analytics</h3>
+                    <p class="text-gray-600 text-sm mb-4">Track generation, consumption, and savings</p>
+                    <span class="text-secondary font-semibold text-sm flex items-center gap-2">
+                        Launch <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </span>
+                </a>
+                
+                <a href="stitch_dashboard_home_screen/billing_&_payments.html" class="group bg-gradient-to-br from-blue-500/10 to-blue-500/5 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
+                    <span class="material-symbols-outlined text-blue-500 text-5xl mb-4 block group-hover:scale-110 transition-transform">receipt_long</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Billing</h3>
+                    <p class="text-gray-600 text-sm mb-4">Manage bills and payment methods</p>
+                    <span class="text-blue-500 font-semibold text-sm flex items-center gap-2">
+                        Launch <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </span>
+                </a>
+                
+                <a href="stitch_dashboard_home_screen/subscription_plans.html" class="group bg-gradient-to-br from-purple-500/10 to-purple-500/5 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
+                    <span class="material-symbols-outlined text-purple-500 text-5xl mb-4 block group-hover:scale-110 transition-transform">subscriptions</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Plans</h3>
+                    <p class="text-gray-600 text-sm mb-4">Choose your perfect energy plan</p>
+                    <span class="text-purple-500 font-semibold text-sm flex items-center gap-2">
+                        Launch <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </span>
+                </a>
+                
+                <a href="stitch_dashboard_home_screen/support_hub.html" class="group bg-gradient-to-br from-orange-500/10 to-orange-500/5 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
+                    <span class="material-symbols-outlined text-orange-500 text-5xl mb-4 block group-hover:scale-110 transition-transform">support_agent</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Support</h3>
+                    <p class="text-gray-600 text-sm mb-4">Get help and manage tickets</p>
+                    <span class="text-orange-500 font-semibold text-sm flex items-center gap-2">
+                        Launch <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </span>
+                </a>
+                
+                <a href="stitch_dashboard_home_screen/onboarding_wizard.html" class="group bg-gradient-to-br from-indigo-500/10 to-indigo-500/5 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
+                    <span class="material-symbols-outlined text-indigo-500 text-5xl mb-4 block group-hover:scale-110 transition-transform">settings</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Setup</h3>
+                    <p class="text-gray-600 text-sm mb-4">Configure your solar system</p>
+                    <span class="text-indigo-500 font-semibold text-sm flex items-center gap-2">
+                        Launch <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Enhancements -->
+    <section class="py-16 px-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black mb-4">Future Enhancements</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-4"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                    <span class="material-symbols-outlined text-4xl text-primary mb-4 block">link</span>
+                    <h4 class="text-xl font-bold mb-2">DISCOM Integration</h4>
+                    <p class="text-white/80">Integration with real DISCOM APIs for billing sync and net metering</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-4 block">psychology</span>
+                    <h4 class="text-xl font-bold mb-2">AI/ML Analytics</h4>
+                    <p class="text-white/80">Add predictive analytics for energy optimization and consumption forecasting</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                    <span class="material-symbols-outlined text-4xl text-accent mb-4 block">eco</span>
+                    <h4 class="text-xl font-bold mb-2">Carbon Credits</h4>
+                    <p class="text-white/80">Enable carbon credit tracking and trading for users</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                    <span class="material-symbols-outlined text-4xl text-blue-400 mb-4 block">store</span>
+                    <h4 class="text-xl font-bold mb-2">EaaS Marketplace</h4>
+                    <p class="text-white/80">Marketplace for third-party EaaS providers and services</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="size-8 text-primary">
+                            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold">EnergyFlow</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Energy-as-a-Service Digital Platform</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Project Info</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Hackathon: INSTINCT 4.0</li>
+                        <li>Team: Technogenesis</li>
+                        <li>Category: Energy Tech</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#mission" class="text-gray-400 hover:text-primary transition-colors">Mission</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-primary transition-colors">Features</a></li>
+                        <li><a href="#stakeholders" class="text-gray-400 hover:text-primary transition-colors">Stakeholders</a></li>
+                        <li><a href="#technology" class="text-gray-400 hover:text-primary transition-colors">Technology</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="stitch_dashboard_home_screen/dashboard_(home_screen).html" class="text-gray-400 hover:text-primary transition-colors">Dashboard</a></li>
+                        <li><a href="stitch_dashboard_home_screen/energy_analytics.html" class="text-gray-400 hover:text-primary transition-colors">Analytics</a></li>
+                        <li><a href="stitch_dashboard_home_screen/billing_&_payments.html" class="text-gray-400 hover:text-primary transition-colors">Billing</a></li>
+                        <li><a href="stitch_dashboard_home_screen/support_hub.html" class="text-gray-400 hover:text-primary transition-colors">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+                <p>© 2024 EnergyFlow - Energy-as-a-Service Platform. Built for INSTINCT 4.0 Hackathon by Team Technogenesis.</p>
+                <p class="mt-2">Promoting clean, sustainable energy adoption through digital innovation.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

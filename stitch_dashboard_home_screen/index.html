@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnergyFlow - Solar Energy Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "secondary": "#2C3E50",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-6xl w-full">
+        <div class="text-center mb-12">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="text-primary text-6xl">
+                    <span class="material-symbols-outlined" style="font-size: 4rem;">bolt</span>
+                </div>
+                <h1 class="text-6xl font-black text-gray-800">EnergyFlow</h1>
+            </div>
+            <p class="text-2xl text-gray-600 mb-2">Solar Energy Management Platform</p>
+            <p class="text-lg text-gray-500">Monitor, manage, and optimize your solar energy system</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dashboard Card -->
+            <a href="dashboard_(home_screen).html" class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-primary">
+                <div class="flex flex-col items-center text-center gap-4">
+                    <div class="bg-primary/10 p-6 rounded-full group-hover:bg-primary/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary text-5xl">home</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Dashboard</h2>
+                    <p class="text-gray-600">Real-time overview of your solar energy system</p>
+                </div>
+            </a>
+
+            <!-- Analytics Card -->
+            <a href="energy_analytics.html" class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-primary">
+                <div class="flex flex-col items-center text-center gap-4">
+                    <div class="bg-blue-100 p-6 rounded-full group-hover:bg-blue-200 transition-colors">
+                        <span class="material-symbols-outlined text-blue-600 text-5xl">bar_chart</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Analytics</h2>
+                    <p class="text-gray-600">Monitor energy generation and consumption</p>
+                </div>
+            </a>
+
+            <!-- Billing Card -->
+            <a href="billing_&_payments.html" class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-primary">
+                <div class="flex flex-col items-center text-center gap-4">
+                    <div class="bg-green-100 p-6 rounded-full group-hover:bg-green-200 transition-colors">
+                        <span class="material-symbols-outlined text-green-600 text-5xl">receipt_long</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Billing</h2>
+                    <p class="text-gray-600">Manage bills and payment methods</p>
+                </div>
+            </a>
+
+            <!-- Support Card -->
+            <a href="support_hub.html" class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-primary">
+                <div class="flex flex-col items-center text-center gap-4">
+                    <div class="bg-orange-100 p-6 rounded-full group-hover:bg-orange-200 transition-colors">
+                        <span class="material-symbols-outlined text-orange-600 text-5xl">support_agent</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Support</h2>
+                    <p class="text-gray-600">Get help and raise support tickets</p>
+                </div>
+            </a>
+
+            <!-- Subscription Plans Card -->
+            <a href="subscription_plans.html" class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-primary">
+                <div class="flex flex-col items-center text-center gap-4">
+                    <div class="bg-purple-100 p-6 rounded-full group-hover:bg-purple-200 transition-colors">
+                        <span class="material-symbols-outlined text-purple-600 text-5xl">subscriptions</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Plans</h2>
+                    <p class="text-gray-600">Choose your energy subscription plan</p>
+                </div>
+            </a>
+
+            <!-- Onboarding Card -->
+            <a href="onboarding_wizard.html" class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-primary">
+                <div class="flex flex-col items-center text-center gap-4">
+                    <div class="bg-yellow-100 p-6 rounded-full group-hover:bg-yellow-200 transition-colors">
+                        <span class="material-symbols-outlined text-yellow-600 text-5xl">rocket_launch</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Get Started</h2>
+                    <p class="text-gray-600">Set up your solar energy system</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="mt-12 text-center">
+            <p class="text-gray-500">© 2024 EnergyFlow. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

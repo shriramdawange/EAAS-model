@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EnergyFlow - Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221c",
+                        "consumption": "#007bff",
+                        "generation": "#28a745",
+                        "score": "#FFC107"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light font-display">
+<!-- iOS Style Notification Banner -->
+<div class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-3 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-2xl">info</span>
+            <p class="text-sm font-medium">
+                <strong>Presentation Mode:</strong> This is a representation of the EAAS frontend model. Do not use it as a fully working model.
+            </p>
+        </div>
+        <button onclick="this.parentElement.parentElement.style.display='none'" class="text-white hover:text-gray-200 transition-colors">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+</div>
+<div class="relative flex min-h-screen w-full pt-14">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 bg-white border-r border-[#dbe6e2] p-4">
+<a href="dashboard_(home_screen).html" class="flex items-center gap-3 mb-8 hover:opacity-80 transition-opacity">
+<div class="p-2 rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined !text-3xl">bolt</span>
+</div>
+<h1 class="text-xl font-bold text-[#111816]">EnergyFlow</h1>
+</a>
+<div class="flex flex-col gap-4 mb-auto">
+<a href="dashboard_(home_screen).html" class="flex items-center gap-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[#111816]">home</span>
+<p class="text-[#111816] text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a href="energy_analytics.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<p class="text-primary text-sm font-bold leading-normal">Analytics</p>
+</a>
+<a href="billing_&_payments.html" class="flex items-center gap-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[#111816]">receipt_long</span>
+<p class="text-[#111816] text-sm font-medium leading-normal">Billing</p>
+</a>
+<a href="support_hub.html" class="flex items-center gap-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[#111816]">support_agent</span>
+<p class="text-[#111816] text-sm font-medium leading-normal">Support</p>
+</a>
+<a href="subscription_plans.html" class="flex items-center gap-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[#111816]">subscriptions</span>
+<p class="text-[#111816] text-sm font-medium leading-normal">Plans</p>
+</a>
+<a href="onboarding_wizard.html" class="flex items-center gap-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[#111816]">settings</span>
+<p class="text-[#111816] text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqEvQfmag2lPu7eR_eZzhJLqRdPKbhMbHkdatyu-q5zTnxXwyHFy_tFeXb3BT3D9tWbfc9KIvONuQmtGRNUF62ds65HjF8nY0F_dLlg1NZCndZ1Kwpy6ySnfDeqqlHgVhy-mlyp_gDqKjlB3S7MCTq5kLJ8-u4DzRZqMlbV5jVrK5Esc7lt7sDFRNxn3D323LFuII_6iB_YMrDymVsS4QF_jHfWDu0jNSnv1YP6LDLvNm0FNT6PvlgVyFtpYffrSnYhnRJYJZ_KHGC");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#111816] text-base font-medium leading-normal">Riya Patel</h1>
+<p class="text-gray-500 text-sm font-normal leading-normal">riya.patel@email.com</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer">
+<span class="material-symbols-outlined text-[#111816]">logout</span>
+<p class="text-[#111816] text-sm font-medium leading-normal">Log Out</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-y-auto">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-4 items-center mb-6">
+<div class="flex flex-col">
+<p class="text-[#111816] text-4xl font-black leading-tight tracking-[-0.033em]">Energy Analytics</p>
+<p class="text-gray-500 text-base font-normal leading-normal mt-2">Monitor your energy generation, consumption, and savings.</p>
+</div>
+<!-- SegmentedButtons -->
+<div class="flex h-12 w-full max-w-sm items-center justify-center rounded-lg bg-gray-200/50 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:checked]:text-[#111816] text-gray-500 text-sm font-medium leading-normal transition-all">
+<span class="truncate">Day</span>
+<input checked="" class="invisible w-0" name="period" type="radio" value="Day"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:checked]:text-[#111816] text-gray-500 text-sm font-medium leading-normal transition-all">
+<span class="truncate">Week</span>
+<input class="invisible w-0" name="period" type="radio" value="Week"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:checked]:text-[#111816] text-gray-500 text-sm font-medium leading-normal transition-all">
+<span class="truncate">Month</span>
+<input class="invisible w-0" name="period" type="radio" value="Month"/>
+</label>
+</div>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white border border-[#dbe6e2]">
+<p class="text-gray-600 text-base font-medium leading-normal">Solar Generated</p>
+<p class="text-[#111816] tracking-light text-3xl font-bold leading-tight">25.4 kWh</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white border border-[#dbe6e2]">
+<p class="text-gray-600 text-base font-medium leading-normal">Grid Used</p>
+<p class="text-[#111816] tracking-light text-3xl font-bold leading-tight">8.1 kWh</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white border border-[#dbe6e2]">
+<p class="text-gray-600 text-base font-medium leading-normal">Money Saved</p>
+<p class="text-[#111816] tracking-light text-3xl font-bold leading-tight">₹ 150.75</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white border border-[#dbe6e2]">
+<p class="text-gray-600 text-base font-medium leading-normal">Self-Sufficiency</p>
+<p class="text-[#111816] tracking-light text-3xl font-bold leading-tight">75.8%</p>
+</div>
+</div>
+<!-- Main Chart -->
+<div class="bg-white p-6 rounded-xl border border-[#dbe6e2] mb-6">
+<div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+<div>
+<p class="text-[#111816] text-xl font-bold">Generation vs. Consumption</p>
+<p class="text-gray-500 text-sm">Last 24 Hours</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-generation"></span>
+<p class="text-sm text-gray-600">Solar Generation</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-consumption"></span>
+<p class="text-sm text-gray-600">Consumption</p>
+</div>
+</div>
+</div>
+<div class="w-full h-80">
+<svg fill="none" height="100%" preserveaspectratio="xMidYMid meet" viewbox="0 0 800 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid lines -->
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="800" y1="60" y2="60"></line>
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="800" y1="120" y2="120"></line>
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="800" y1="180" y2="180"></line>
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="800" y1="240" y2="240"></line>
+<!-- Consumption Area & Line -->
+<path d="M0 240 C 80 220, 160 200, 240 220 S 400 280, 480 260 S 640 200, 720 210 L 800 220 V 300 H 0 Z" fill="url(#consumptionGradient)"></path>
+<path d="M0 240 C 80 220, 160 200, 240 220 S 400 280, 480 260 S 640 200, 720 210 L 800 220" stroke="#007bff" stroke-linecap="round" stroke-width="3"></path>
+<!-- Generation Area & Line -->
+<path d="M0 300 C 80 300, 160 260, 240 200 S 400 20, 480 60 S 640 180, 720 280 L 800 300 V 300 H 0 Z" fill="url(#generationGradient)"></path>
+<path d="M0 300 C 80 300, 160 260, 240 200 S 400 20, 480 60 S 640 180, 720 280 L 800 300" stroke="#28a745" stroke-linecap="round" stroke-width="3"></path>
+<!-- X-Axis Labels -->
+<g class="font-medium" fill="#6B7280" font-size="12" text-anchor="middle">
+<text x="0" y="318">12am</text>
+<text x="133" y="318">4am</text>
+<text x="266" y="318">8am</text>
+<text x="400" y="318">12pm</text>
+<text x="533" y="318">4pm</text>
+<text x="666" y="318">8pm</text>
+<text x="790" y="318">11pm</text>
+</g>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="generationGradient" x1="0" x2="0" y1="0" y2="300">
+<stop stop-color="#28a745" stop-opacity="0.2"></stop>
+<stop offset="1" stop-color="#28a745" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="consumptionGradient" x1="0" x2="0" y1="0" y2="300">
+<stop stop-color="#007bff" stop-opacity="0.2"></stop>
+<stop offset="1" stop-color="#007bff" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Right column grid -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<!-- Energy Health Score -->
+<div class="bg-white p-6 rounded-xl border border-[#dbe6e2] text-center flex flex-col items-center">
+<p class="text-xl font-bold text-[#111816] mb-4">Energy Health Score</p>
+<div class="relative w-48 h-48">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path class="text-gray-200" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-score" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="85, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-black text-[#111816]">85</span>
+<span class="text-lg font-medium text-gray-500">/ 100</span>
+</div>
+</div>
+<p class="text-gray-600 text-sm mt-4 px-4">Great job! Your consumption was low during peak solar hours.</p>
+</div>
+<!-- Environmental Impact -->
+<div class="bg-white p-6 rounded-xl border border-[#dbe6e2]">
+<p class="text-xl font-bold text-[#111816] mb-4">Your Environmental Impact</p>
+<div class="flex items-center gap-4 text-generation mb-3">
+<span class="material-symbols-outlined !text-5xl">co2</span>
+<div class="flex flex-col">
+<p class="text-3xl font-bold text-[#111816]">12.8 kg</p>
+<p class="text-gray-600 text-sm">CO2 Saved</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-generation">
+<span class="material-symbols-outlined !text-5xl">forest</span>
+<div class="flex flex-col">
+<p class="text-base font-medium text-gray-500">Equivalent to</p>
+<p class="text-lg font-bold text-[#111816]">3 trees planted</p>
+</div>
+</div>
+<button class="mt-6 w-full bg-primary text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">share</span>
+                                Share Update
+                            </button>
+</div>
+</div>
+<!-- Hourly Breakdown -->
+<div class="lg:col-span-2 bg-white p-6 rounded-xl border border-[#dbe6e2]">
+<p class="text-xl font-bold text-[#111816] mb-4">Hourly Details</p>
+<div class="flex flex-col gap-3">
+<!-- Example Row -->
+<div class="grid grid-cols-6 items-center gap-4 text-sm">
+<p class="text-gray-500 col-span-1">12:00 PM</p>
+<div class="col-span-5">
+<div class="w-full bg-gray-200 rounded-full h-5 relative overflow-hidden">
+<div class="bg-consumption h-5 rounded-full" style="width: 40%;"></div>
+<div class="bg-generation h-5 rounded-l-full absolute top-0 left-0" style="width: 85%;"></div>
+</div>
+<div class="flex justify-between mt-1 text-xs text-gray-500">
+<span>Gen: 4.2 kWh</span>
+<span>Use: 1.8 kWh</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 items-center gap-4 text-sm">
+<p class="text-gray-500 col-span-1">01:00 PM</p>
+<div class="col-span-5">
+<div class="w-full bg-gray-200 rounded-full h-5 relative overflow-hidden">
+<div class="bg-consumption h-5 rounded-full" style="width: 35%;"></div>
+<div class="bg-generation h-5 rounded-l-full absolute top-0 left-0" style="width: 95%;"></div>
+</div>
+<div class="flex justify-between mt-1 text-xs text-gray-500">
+<span>Gen: 4.8 kWh</span>
+<span>Use: 1.5 kWh</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 items-center gap-4 text-sm">
+<p class="text-gray-500 col-span-1">02:00 PM</p>
+<div class="col-span-5">
+<div class="w-full bg-gray-200 rounded-full h-5 relative overflow-hidden">
+<div class="bg-consumption h-5 rounded-full" style="width: 50%;"></div>
+<div class="bg-generation h-5 rounded-l-full absolute top-0 left-0" style="width: 90%;"></div>
+</div>
+<div class="flex justify-between mt-1 text-xs text-gray-500">
+<span>Gen: 4.5 kWh</span>
+<span>Use: 2.2 kWh</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 items-center gap-4 text-sm">
+<p class="text-gray-500 col-span-1">03:00 PM</p>
+<div class="col-span-5">
+<div class="w-full bg-gray-200 rounded-full h-5 relative overflow-hidden">
+<div class="bg-consumption h-5 rounded-full" style="width: 60%;"></div>
+<div class="bg-generation h-5 rounded-l-full absolute top-0 left-0" style="width: 70%;"></div>
+</div>
+<div class="flex justify-between mt-1 text-xs text-gray-500">
+<span>Gen: 3.5 kWh</span>
+<span>Use: 2.8 kWh</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 items-center gap-4 text-sm">
+<p class="text-gray-500 col-span-1">04:00 PM</p>
+<div class="col-span-5">
+<div class="w-full bg-gray-200 rounded-full h-5 relative overflow-hidden">
+<div class="bg-consumption h-5 rounded-full" style="width: 75%;"></div>
+<div class="bg-generation h-5 rounded-l-full absolute top-0 left-0" style="width: 40%;"></div>
+</div>
+<div class="flex justify-between mt-1 text-xs text-gray-500">
+<span>Gen: 2.1 kWh</span>
+<span>Use: 3.2 kWh</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 items-center gap-4 text-sm">
+<p class="text-gray-500 col-span-1">05:00 PM</p>
+<div class="col-span-5">
+<div class="w-full bg-gray-200 rounded-full h-5 relative overflow-hidden">
+<div class="bg-consumption h-5 rounded-full" style="width: 80%;"></div>
+<div class="bg-generation h-5 rounded-l-full absolute top-0 left-0" style="width: 20%;"></div>
+</div>
+<div class="flex justify-between mt-1 text-xs text-gray-500">
+<span>Gen: 0.9 kWh</span>
+<span>Use: 3.5 kWh</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
